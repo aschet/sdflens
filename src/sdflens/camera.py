@@ -101,7 +101,8 @@ class Camera:
         direction = np.array(
             [math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)]
         )
-        return self.target + direction * self.distance
+        eye: NDArray[np.float64] = self.target + direction * self.distance
+        return eye
 
     def matrices(self, aspect: float) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
         """Return the row-major ``(view, projection)`` matrices for a viewport aspect ratio."""
